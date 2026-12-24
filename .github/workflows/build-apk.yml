@@ -9,8 +9,10 @@ jobs:
     steps:
       - name: Baixar o repositorio
         uses: actions/checkout@v4
-      - name: Descompactar o projeto
-        run: unzip -o JARVIS-STARK-v3-projeto-github.zip -d .
+      - name: Descompactar o projeto (zip mais novo, se houver)
+        run: |
+          ZIP=$(ls JARVIS-STARK-v*-projeto-github.zip 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$ZIP" ]; then echo "Usando $ZIP"; unzip -o "$ZIP" -d .; else echo "Sem zip: usando arquivos do repositorio"; fi
       - name: Instalar Java 17
         uses: actions/setup-java@v4
         with:
