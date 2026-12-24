@@ -27,7 +27,16 @@ jobs:
         with:
           path: /home/runner/.android/debug.keystore
           key: jarvis-debug-keystore-v1
+      - name: Garantir a assinatura fixa
+        run: |
+          mkdir -p /home/runner/.android
+          if [ ! -f /home/runner/.android/debug.keystore ]; then
+            keytool -genkeypair -v -keystore /home/runner/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ls -la /home/runner/.android/
       - name: Compilar o APK
+        env:
+          ANDROID_USER_HOME: /home/runner/.android
         run: gradle assembleDebug --stacktrace
       - name: Guardar o APK para baixar
         uses: actions/upload-artifact@v4
