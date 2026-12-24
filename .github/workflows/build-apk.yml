@@ -25,7 +25,7 @@ jobs:
       - name: Manter a mesma assinatura entre versoes
         uses: actions/cache@v4
         with:
-          path: ~/.android/debug.keystore
+          path: /home/runner/.android/debug.keystore
           key: jarvis-debug-keystore-v1
       - name: Compilar o APK
         run: gradle assembleDebug --stacktrace
